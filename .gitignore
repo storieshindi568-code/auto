@@ -1,0 +1,15 @@
+.env
+venv/
+logs/
+images/
+outputs/
+short_ready.png
+some.json
+token.pickle
+temp.py
+youtube_short.mp4
+video_generation.py
+client.json
+a.py
+audio.mp3
+comfy_server.log
