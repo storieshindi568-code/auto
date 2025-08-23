@@ -25,9 +25,7 @@ Always follow these rules carefully:
    Always respond in **valid JSON**:  
 
    {
-     "story": {
-       "entire_story": "Full Hindi story here"
-     },
+     "story":  "Full Hindi story here",
      "narrator": "male | female"
    }
 

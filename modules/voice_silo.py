@@ -21,6 +21,7 @@ with open(os.path.join(DATA_DIR, "story.json"), "r", encoding="utf-8") as f:
     data = json.load(f)
 
 story_text = data["story"]["entire_story"]
+print(story_text)
 narrator = data["narrator"]
 
 # --- Voice ID Selection ---
@@ -72,7 +73,11 @@ def get_sentence_timestamps(text, alignment):
     end_times = alignment["character_end_times_seconds"]
 
     # Find sentence boundaries (end punctuation)
-    sentence_endings = list(re.finditer(r'[।.!?]', text))
+    # sentence_endings = list(re.finditer(r'[।.!?]', text))
+    """ something new lets see """
+    # Split on danda, ., !, ?, OR on comma followed by conjunction (लेकिन, और, पर)
+    sentence_endings = list(re.finditer(r'[।.!?]|,(?=\s*(लेकिन|और|पर))', text))
+
     sentence_boundaries = [match.end() for match in sentence_endings]
 
     # Split text into sentence chunks
